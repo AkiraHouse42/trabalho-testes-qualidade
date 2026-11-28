@@ -1,0 +1,4 @@
+﻿REQUEST GET http://localhost:8082/api/produtos/10
+BODY 
+STATUS 404
+{"dataHora":"2026-11-28T15:36:19.890727Z","status":404,"erro":"Entidade não encontrada.","mensagem":"Produto não encontrado","caminho":"/api/produtos/10"}

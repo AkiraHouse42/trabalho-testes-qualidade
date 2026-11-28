@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8083/api/vendas
+BODY {"idProduto":11,"idCliente":6,"quantidade":9999}
+STATUS 409
+{"dataHora":"2026-11-28T15:36:20.308642700Z","status":409,"erro":"Estoque insuficiente.","mensagem":"Estoque insuficiente para o produto 11","caminho":"/api/vendas"}

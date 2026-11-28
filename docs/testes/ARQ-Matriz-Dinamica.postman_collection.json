@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "ARQ - Matriz Dinamica",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"baseUrlClientes","value":"http://localhost:8084"},
+    {"key":"baseUrlProdutos","value":"http://localhost:8082"},
+    {"key":"baseUrlEstoque","value":"http://localhost:8081"},
+    {"key":"baseUrlVendas","value":"http://localhost:8083"}
+  ],
+  "item": [
+    {
+      "name":"TI-01 Cliente PF",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 201',()=>pm.response.to.have.status(201));","let body=pm.response.json(); pm.collectionVariables.set('clientePfId', body.id);"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"tipo\":\"PESSOA_FISICA\",\n  \"email\":\"pf-{{$randomUUID}}@example.com\",\n  \"telefone\":\"71999999999\",\n  \"nomeCompleto\":\"Pessoa {{$randomUUID}}\",\n  \"cpf\":\"{{$randomInt}}{{$randomInt}}{{$randomInt}}\",\n  \"dataNascimento\":\"2001-08-10\"\n}"},"url":"{{baseUrlClientes}}/api/clientes"}
+    },
+    {
+      "name":"TI-02 Cliente PJ",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 201',()=>pm.response.to.have.status(201));","let body=pm.response.json(); pm.collectionVariables.set('clientePjId', body.id);"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"tipo\":\"PESSOA_JURIDICA\",\n  \"email\":\"pj-{{$randomUUID}}@example.com\",\n  \"telefone\":\"71333333333\",\n  \"razaoSocial\":\"Empresa {{$randomUUID}}\",\n  \"nomeFantasia\":\"Empresa {{$randomUUID}}\",\n  \"cnpj\":\"{{$randomInt}}{{$randomInt}}{{$randomInt}}\",\n  \"inscricaoEstadual\":\"123456789\"\n}"},"url":"{{baseUrlClientes}}/api/clientes"}
+    },
+    {
+      "name":"TI-04 Criar Produto",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 201',()=>pm.response.to.have.status(201));","pm.collectionVariables.set('produtoId', pm.response.json().id);"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nome\":\"Produto {{$randomUUID}}\",\"descricao\":\"Produto da matriz\",\"preco\":299.90}"},"url":"{{baseUrlProdutos}}/api/produtos"}
+    },
+    {
+      "name":"TI-04 Atualizar Produto",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 200',()=>pm.response.to.have.status(200));"]}}],
+      "request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nome\":\"Produto Atualizado {{$randomUUID}}\",\"descricao\":\"Atualizado\",\"preco\":399.90}"},"url":"{{baseUrlProdutos}}/api/produtos/{{produtoId}}"}
+    },
+    {
+      "name":"TI-04 Excluir Produto",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 204',()=>pm.response.to.have.status(204));"]}}],
+      "request":{"method":"DELETE","url":"{{baseUrlProdutos}}/api/produtos/{{produtoId}}"}
+    },
+    {
+      "name":"TI-09 Preparar Produto",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 201',()=>pm.response.to.have.status(201));","pm.collectionVariables.set('produtoVendaId', pm.response.json().id);"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nome\":\"Produto Venda {{$randomUUID}}\",\"descricao\":\"Produto para venda integrada\",\"preco\":50.00}"},"url":"{{baseUrlProdutos}}/api/produtos"}
+    },
+    {
+      "name":"TI-05 Produto Nome Vazio",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 400',()=>pm.response.to.have.status(400));"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nome\":\"\",\"descricao\":\"invalido\",\"preco\":10}"},"url":"{{baseUrlProdutos}}/api/produtos"}
+    },
+    {
+      "name":"TI-05 Produto Preco Zero",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 400',()=>pm.response.to.have.status(400));"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nome\":\"Preco invalido\",\"descricao\":\"invalido\",\"preco\":0}"},"url":"{{baseUrlProdutos}}/api/produtos"}
+    },
+    {
+      "name":"TI-06 Criar Estoque",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 201',()=>pm.response.to.have.status(201));","pm.collectionVariables.set('estoqueProdutoId', pm.response.json().produtoId);"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"produtoId\":{{produtoVendaId}},\"quantidade\":10}"},"url":"{{baseUrlEstoque}}/estoque"}
+    },
+    {
+      "name":"TI-07 Entrada",
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"produtoId\":{{estoqueProdutoId}},\"quantidade\":7}"},"url":"{{baseUrlEstoque}}/estoque/entradas"}
+    },
+    {
+      "name":"TI-08 Saida Valida",
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"produtoId\":{{estoqueProdutoId}},\"quantidade\":2}"},"url":"{{baseUrlEstoque}}/estoque/saidas"}
+    },
+    {
+      "name":"TI-08 Saida Insuficiente",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 409',()=>pm.response.to.have.status(409));"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"produtoId\":{{estoqueProdutoId}},\"quantidade\":9999}"},"url":"{{baseUrlEstoque}}/estoque/saidas"}
+    },
+    {
+      "name":"TI-09 Venda Integrada",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 201',()=>pm.response.to.have.status(201));","pm.collectionVariables.set('vendaId', pm.response.json().id);"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"idCliente\":{{clientePfId}},\"idProduto\":{{produtoVendaId}},\"quantidade\":1}"},"url":"{{baseUrlVendas}}/api/vendas"}
+    },
+    {
+      "name":"TI-13 Consultar Venda",
+      "event":[{"listen":"test","script":{"exec":["pm.test('Status 200',()=>pm.response.to.have.status(200));"]}}],
+      "request":{"method":"GET","url":"{{baseUrlVendas}}/api/vendas/{{vendaId}}"}
+    }
+  ]
+}
