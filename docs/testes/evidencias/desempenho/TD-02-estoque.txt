@@ -1,0 +1,1 @@
+﻿TD-02-estoque count=30 avg_ms=34.39 p95_ms=47.2 max_ms=53.57 errors=0

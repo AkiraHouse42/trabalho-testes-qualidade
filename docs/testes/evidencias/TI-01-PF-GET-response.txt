@@ -1,0 +1,4 @@
+﻿REQUEST GET http://localhost:8084/api/clientes/6
+BODY 
+STATUS 200
+{"id":6,"nome":"Pessoa 20261128-123619","email":"pf-20261128-123619@example.com","tipo":"PESSOA_FISICA","idReceitaFederal":"93146617945"}

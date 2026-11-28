@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8081/estoque
+BODY {"produtoId":11,"quantidade":5}
+STATUS 409
+{"status":409,"erro":"Conflict","mensagem":"Já existe estoque cadastrado para o produto 11","timestamp":"2026-11-28T12:36:19.9884289"}

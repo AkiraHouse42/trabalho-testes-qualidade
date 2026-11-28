@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8082/api/produtos
+BODY {"descricao":"invalid","nome":"Preco invalido","preco":0}
+STATUS 400
+{"dataHora":"2026-11-28T15:36:19.925013600Z","status":400,"erro":"Erro nos dados da requisição.","mensagem":"preco: deve ser maior que ou igual a 0.01","caminho":"/api/produtos"}

@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8082/api/produtos
+BODY {"descricao":"Produto criado pela matriz","nome":"Produto 20261128-123619","preco":299.9}
+STATUS 201
+{"id":10,"nome":"Produto 20261128-123619","descricao":"Produto criado pela matriz","preco":299.9}

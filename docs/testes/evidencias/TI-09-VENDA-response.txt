@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8083/api/vendas
+BODY {"idProduto":11,"idCliente":6,"quantidade":1}
+STATUS 201
+{"id":2,"idCliente":6,"idProduto":11,"quantidade":1,"precoUnitario":50.00,"total":50.00}

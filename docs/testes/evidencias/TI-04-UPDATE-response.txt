@@ -1,0 +1,4 @@
+﻿REQUEST PUT http://localhost:8082/api/produtos/10
+BODY {"descricao":"Atualizado pela matriz","nome":"Produto Atualizado 20261128-123619","preco":399.9}
+STATUS 200
+{"id":10,"nome":"Produto Atualizado 20261128-123619","descricao":"Atualizado pela matriz","preco":399.9}

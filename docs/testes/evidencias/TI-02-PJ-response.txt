@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8084/api/clientes
+BODY {"tipo":"PESSOA_JURIDICA","inscricaoEstadual":"123456789","razaoSocial":"Empresa 20261128-123619","nomeFantasia":"Empresa 20261128-123619","telefone":"71333333333","email":"pj-20261128-123619@example.com","cnpj":"93146617970658"}
+STATUS 201
+{"id":7,"nome":"Empresa 20261128-123619","email":"pj-20261128-123619@example.com","tipo":"PESSOA_JURIDICA","idReceitaFederal":"93146617970658"}

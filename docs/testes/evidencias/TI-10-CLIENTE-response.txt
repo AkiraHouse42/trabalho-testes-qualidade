@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8083/api/vendas
+BODY {"idProduto":11,"idCliente":2147483647,"quantidade":1}
+STATUS 404
+{"dataHora":"2026-11-28T15:36:20.245102800Z","status":404,"erro":"Recurso não encontrado.","mensagem":"Cliente com id 2147483647 não encontrado.","caminho":"/api/vendas"}

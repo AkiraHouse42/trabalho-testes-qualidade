@@ -1,0 +1,1 @@
+﻿TD-01-produtos count=30 avg_ms=35.78 p95_ms=42.84 max_ms=49.5 errors=0
