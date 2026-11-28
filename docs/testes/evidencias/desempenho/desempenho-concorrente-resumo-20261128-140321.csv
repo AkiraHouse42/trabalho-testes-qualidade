@@ -1,0 +1,5 @@
+﻿"Caso","Microsservico","URL","AquecimentoSimultaneo","RequisicoesMedidas","ConcorrenciaMaxima","Lotes","MinimoMs","MaximoMs","MediaMs","MedianaMs","P95Ms","Erros","TempoTotalLotesMs","VazaoReqPorSegundo"
+"TD-01","Clientes","http://localhost:8084/api/clientes","5","30","10","3","4,7","6,63","5,31","5,16","6,45","0","18,57","1615,51"
+"TD-02","Produtos","http://localhost:8082/api/produtos","5","30","10","3","4,14","21,09","5,9","4,84","21,05","0","31,64","948,17"
+"TD-03","Estoque","http://localhost:8081/estoque","5","30","10","3","4,02","7,27","5,47","5,16","7,14","0","20,14","1489,57"
+"TD-04","Vendas","http://localhost:8083/api/vendas","5","30","10","3","3,4","6,6","4,26","3,77","5,63","0","16,05","1869,16"

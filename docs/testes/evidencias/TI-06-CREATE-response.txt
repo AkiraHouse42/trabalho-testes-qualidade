@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8081/estoque
+BODY {"produtoId":11,"quantidade":10}
+STATUS 201
+{"id":5,"produtoId":11,"quantidade":10}

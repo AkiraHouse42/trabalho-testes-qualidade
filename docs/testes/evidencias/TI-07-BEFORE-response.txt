@@ -1,0 +1,4 @@
+﻿REQUEST GET http://localhost:8081/estoque/produto/11
+BODY 
+STATUS 200
+{"id":5,"produtoId":11,"quantidade":10}

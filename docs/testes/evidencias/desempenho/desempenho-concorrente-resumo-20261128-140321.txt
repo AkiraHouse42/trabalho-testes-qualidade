@@ -1,0 +1,21 @@
+﻿TESTE DE DESEMPENHO CONCORRENTE - ARQ
+Data: 28/11/2026 14:03:22
+Aquecimento por endpoint: 5 requisicoes enviadas simultaneamente
+Medicoes por endpoint: 30 requisicoes, em lotes de ate 10 simultaneas
+Cliente HTTP: uma instancia persistente de System.Net.Http.HttpClient compartilhada entre as requisicoes
+Escopo: somente requisicoes GET; nenhum dado e alterado.
+Tempo individual: envio da requisicao ate o recebimento completo do corpo da resposta.
+Vazao: total de requisicoes medidas dividido pelo tempo total dos lotes de medicao.
+Percentis calculados pelo metodo nearest-rank.
+
+
+Caso  Microsservico URL                                AquecimentoSimultaneo RequisicoesMedidas ConcorrenciaMaxima Lote
+                                                                                                                      s
+----  ------------- ---                                --------------------- ------------------ ------------------ ----
+TD-01 Clientes      http://localhost:8084/api/clientes                     5                 30                 10    3
+TD-02 Produtos      http://localhost:8082/api/produtos                     5                 30                 10    3
+TD-03 Estoque       http://localhost:8081/estoque                          5                 30                 10    3
+TD-04 Vendas        http://localhost:8083/api/vendas                       5                 30                 10    3
+
+
+

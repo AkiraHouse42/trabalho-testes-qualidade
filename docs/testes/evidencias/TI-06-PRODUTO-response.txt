@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8082/api/produtos
+BODY {"descricao":"Produto para estoque","nome":"Estoque 20261128-123619","preco":50}
+STATUS 201
+{"id":11,"nome":"Estoque 20261128-123619","descricao":"Produto para estoque","preco":50}

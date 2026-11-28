@@ -1,12 +1,24 @@
 # Sistema de Vendas com Microsserviços
 
-Repositório acadêmico desenvolvido com quatro aplicações Spring Boot independentes, responsáveis pelos domínios de clientes, produtos, estoque e vendas.
+Repositório acadêmico desenvolvido originalmente para uma atividade da matéria **Arquitetura de Software**, posteriormente reutilizado como base para trabalho da matéria **Testes e Qualidade de Software**.
 
-Cada microsserviço possui sua própria configuração, porta, banco de dados H2 e responsabilidades específicas. A comunicação entre os serviços ocorre por meio de APIs REST.
+O sistema é composto por quatro aplicações Spring Boot independentes, responsáveis pelos domínios de clientes, produtos, estoque e vendas. Cada microsserviço possui sua própria configuração, porta e banco de dados H2, com comunicação entre os serviços por meio de APIs REST.
 
-## Git Page
+## Testes e Qualidade de Software
 
-[Acesse aqui a git page do projeto](https://kaua281.github.io/trabalho-arquitetura-software/)
+Como parte do trabalho da disciplina de Testes e Qualidade de Software, foram elaborados e executados testes para avaliar o funcionamento dos microsserviços, suas operações individuais e a integração entre as aplicações.
+
+Foram desenvolvidos testes unitários com JUnit e Mockito, testes de integração das APIs REST e testes de desempenho concorrente dos quatro microsserviços.
+
+Os testes de desempenho foram realizados por meio de um script PowerShell que utiliza `System.Net.Http.HttpClient`, enviando requisições GET em lotes de até 10 solicitações simultâneas por serviço.
+
+Para executar as medições, é necessário iniciar os quatro microsserviços e executar:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'docs\testes\teste-desempenho-concorrente-arq.ps1'
+```
+
+Os cenários executados, os resultados obtidos e as evidências estão disponíveis em [`docs/testes/`](./docs/testes/).
 
 ## Microsserviços
 
@@ -45,6 +57,9 @@ As requisições utilizam variáveis de ambiente para definir os endereços dos 
 - H2 Database
 - Springdoc OpenAPI
 - Maven
+- JUnit e Mockito
+- Postman
+- PowerShell
 
 Cada microsserviço possui seu próprio `pom.xml` e Maven Wrapper.
 

@@ -1,0 +1,4 @@
+﻿REQUEST POST http://localhost:8084/api/clientes
+BODY {"tipo":"PESSOA_FISICA","telefone":"71999999999","email":"pf-20261128-123619@example.com","cpf":"93146617945","nomeCompleto":"Pessoa 20261128-123619","dataNascimento":"2001-08-10"}
+STATUS 409
+{"dataHora":"2026-11-28T15:36:19.757233400Z","status":409,"erro":"Entidade duplicada.","mensagem":"CPF já cadastrado","caminho":"/api/clientes"}
